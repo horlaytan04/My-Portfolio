@@ -53,4 +53,4 @@ Loaded kyb_cleaned.xlsx into Power BI Desktop and created 3 DAX measures:
 ```dax
 Total Companies = COUNTROWS('kyb_sample')
 Total Employees = SUM('kyb_sample'[EmployeesTotal])
-Total Sales = SUM('Sheet1'[SalesVolumeEuros])
+Total Sales = SUM('kyb_sample'[SalesVolumeEuros])
