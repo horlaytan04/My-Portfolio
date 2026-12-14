@@ -36,13 +36,20 @@ Compares average interest rates by loan grade and default rates across interest-
 
 ![Interest Rate & Financial Risk](Interest%20Rate%20%26%20Financial%20Risk.png)
 
-## Project files
+## Tools
 
-| File | Description |
-| :--- | :--- |
-| [Credit risk.pbix](Credit%20risk.pbix) | Power BI report file. Open with Microsoft Power BI Desktop to explore the report. |
-| [credit_risk_dataset.zip](credit_risk_dataset.zip) | Credit risk dataset archive included with the project. |
-| Dashboard screenshots | Page previews are embedded above. |
+- **Microsoft Power BI Desktop** — report model, measures, slicers, and visualizations.
+- **Credit risk dataset** — `credit_risk_dataset.csv`, supplied in [credit_risk_dataset.zip](credit_risk_dataset.zip).
+
+## Data preparation and workflow
+
+1. **Load the source data.** The included CSV has 32,581 records and 12 fields, including borrower age, income, employment length, loan amount, interest rate, loan purpose, grade, loan status, and prior default history.
+2. **Prepare the report model.** The Power BI report uses a table named `credit risk cleaned`. It also uses grouped fields for age, income, interest-rate, and loan-to-income bands.
+3. **Review data quality.** In the included source CSV, `person_emp_length` has 895 blank values and `loan_int_rate` has 3,116 blank values. The source also contains an employment-length value of `123.0`, which merits review. The PBIX does not expose a separate, readable log of its cleaning steps, so this README does not claim whether those values were removed, replaced, or retained.
+4. **Analyze loan risk.** The report summarizes loan applications and amounts, defaulted loans, default rate, average interest rate, and average loan-to-income across borrower and loan categories.
+5. **Build interactive visuals.** KPI cards, bar and column charts, line charts, a donut chart, and slicers present the analysis across the five report pages shown above.
+
+The repository includes the source archive and finished PBIX, but not a separate Power Query transformation log or documented missing-value policy. Exact cleanup rules therefore cannot be reproduced from the repository alone.
 
 ## Tools
 
